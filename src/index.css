@@ -141,6 +141,7 @@ All colors MUST be HSL.
   #phaser-game, canvas {
     touch-action: none; /* disable double-tap zoom/scroll during gameplay */
   }
+
   /* Walking animation keyframe */
   @keyframes walk {
     0%, 100% {
@@ -165,6 +166,73 @@ All colors MUST be HSL.
     animation: fadeInUp 220ms ease-out both;
   }
 
+  /* Fade in animation */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .fade-in {
+    animation: fadeIn 400ms ease-out both;
+  }
+
+  /* Scale in animation */
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .scale-in {
+    animation: scaleIn 300ms ease-out both;
+  }
+
+  /* Slide in from left */
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .slide-in-left {
+    animation: slideInLeft 350ms ease-out both;
+  }
+
+  /* Slide in from right */
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .slide-in-right {
+    animation: slideInRight 350ms ease-out both;
+  }
+
+  /* Pulse animation for attention */
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.7); }
+    50% { box-shadow: 0 0 0 8px hsl(var(--primary) / 0); }
+  }
+  .pulse-glow {
+    animation: pulseGlow 2s ease-out infinite;
+  }
+
+  /* Shimmer loading effect */
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* Bounce in animation */
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+  .bounce-in {
+    animation: bounceIn 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+  }
+
   /* Blinking cursor for streaming */
   @keyframes blink {
     0%, 49% { opacity: 1; }
@@ -186,5 +254,73 @@ All colors MUST be HSL.
   }
   .float-y {
     animation: floatY 3s ease-in-out infinite;
+  }
+
+  /* Rotate animation for loading */
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-rotate {
+    animation: rotate 1s linear infinite;
+  }
+
+  /* Shake animation for errors */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+    20%, 40%, 60%, 80% { transform: translateX(4px); }
+  }
+  .shake {
+    animation: shake 400ms ease-in-out;
+  }
+
+  /* Score gain popup animation */
+  @keyframes scorePopup {
+    0% { opacity: 0; transform: translateY(0) scale(0.8); }
+    10% { opacity: 1; transform: translateY(-5px) scale(1.1); }
+    90% { opacity: 1; transform: translateY(-20px) scale(1); }
+    100% { opacity: 0; transform: translateY(-30px) scale(0.9); }
+  }
+  .score-popup {
+    animation: scorePopup 1.4s ease-out both;
+  }
+
+  /* Smooth transitions for interactive elements */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Dark glass for overlays */
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }

@@ -411,27 +411,45 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
 
   if (!apiKey) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-        <div className="max-w-2xl mx-auto pt-8">
-          <Button 
-            variant="outline" 
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 p-4">
+        <div className="max-w-2xl mx-auto pt-8 scale-in">
+          <Button
+            variant="outline"
             onClick={onBack}
-            className="mb-6"
+            className="mb-6 hover-lift transition-smooth"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Game
           </Button>
-          
-          <Card className="p-6">
-            <h2 className="text-xl font-semibold mb-4">Configuration Required</h2>
-            <p className="text-gray-600 mb-4">
-              You're about to enter <strong>{conversationData.setting}</strong> with <strong>{conversationData.npcName}</strong>.
-            </p>
-            <p className="text-sm text-gray-500">
-              Please set <code>VITE_OPENAI_API_KEY</code> in your <code>.env</code> file to enable AI conversations.
-            </p>
-            <div className="mt-4 p-3 bg-gray-100 rounded text-sm font-mono">
-              VITE_OPENAI_API_KEY=your_api_key_here
+
+          <Card className="p-8 shadow-2xl border-2 border-purple-200 hover-lift transition-smooth">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
+                <Shield className="h-6 w-6 text-purple-600" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900">Configuration Required</h2>
+            </div>
+
+            <div className="space-y-4">
+              <p className="text-gray-700 text-lg">
+                You're about to enter <strong className="text-purple-600">{conversationData.setting}</strong> with <strong className="text-purple-600">{conversationData.npcName}</strong>.
+              </p>
+
+              <div className="p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg">
+                <p className="text-sm text-yellow-900 font-medium">
+                  Please set <code className="bg-yellow-100 px-2 py-0.5 rounded">VITE_OPENAI_API_KEY</code> in your <code className="bg-yellow-100 px-2 py-0.5 rounded">.env</code> file to enable AI conversations.
+                </p>
+              </div>
+
+              <div className="mt-4 p-4 bg-gray-900 rounded-xl border border-gray-700">
+                <p className="text-xs text-gray-400 mb-2 font-semibold">.env file:</p>
+                <code className="text-sm font-mono text-green-400">VITE_OPENAI_API_KEY=your_api_key_here</code>
+              </div>
+
+              <Button onClick={onBack} className="w-full mt-6 hover-lift transition-smooth py-3">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Return to Game
+              </Button>
             </div>
           </Card>
         </div>
@@ -440,21 +458,24 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 p-24">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 p-4 sm:p-8 lg:p-24">
+      <div className="max-w-6xl mx-auto scale-in">
 
         <div className={`${evaluation ? 'grid grid-cols-1 xl:grid-cols-4' : 'grid grid-cols-1'} gap-6`}>
           {/* Chat Area */}
-          <div className={evaluation ? 'xl:col-span-3' : 'max-w-4xl mx-auto'}>
-            <Card className="relative h-[72vh] sm:h-[78vh] min-h-[560px] flex flex-col border-2 border-black/10 shadow-[0_4px_0_0_rgba(0,0,0,0.05)]">
-              <div className="relative p-4 border-b bg-gradient-to-r from-blue-50 to-purple-50">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-semibold float-y shadow-md">
+          <div className={evaluation ? 'xl:col-span-3' : 'max-w-4xl mx-auto w-full'}>
+            <Card className="relative h-[72vh] sm:h-[78vh] min-h-[560px] flex flex-col border-2 border-purple-200 shadow-2xl transition-smooth hover:shadow-[0_20px_60px_rgba(139,92,246,0.3)]">
+              <div className="relative p-4 sm:p-5 border-b bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 backdrop-blur">
+                <div className="flex items-center gap-3 mb-4 slide-in-left">
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-lg float-y shadow-lg ring-2 ring-purple-200">
                     {conversationData.npcName[0]}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold truncate">{conversationData.npcName}</h3>
-                    {/* <p className="text-sm text-gray-600 truncate">AI-powered conversation</p> */}
+                    <h3 className="font-bold text-lg truncate text-gray-900">{conversationData.npcName}</h3>
+                    <p className="text-sm text-gray-600 truncate flex items-center gap-1">
+                      <span className="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                      Active conversation
+                    </p>
                   </div>
                 </div>
                 {/* Move HUD bars to a separate row for better responsiveness */}
@@ -485,8 +506,8 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
                 {/* Floating gains overlay */}
                 <div className="pointer-events-none absolute right-3 top-3 space-y-1">
                   {gains.map(g => (
-                    <div key={g.id} className="flex items-center gap-1 rounded bg-black/40 px-2 py-0.5 text-[11px] text-white shadow-sm animate-pulse">
-                      <Sparkles className="h-3 w-3 text-yellow-300" />
+                    <div key={g.id} className="flex items-center gap-1.5 rounded-lg glass-dark px-3 py-1.5 text-xs font-semibold text-white shadow-lg score-popup border border-yellow-400/30">
+                      <Sparkles className="h-3.5 w-3.5 text-yellow-300 animate-pulse" />
                       <span>{g.label} +{Math.min(99, g.delta)}</span>
                     </div>
                   ))}
@@ -494,29 +515,29 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
 
                 {/* Combo badge */}
                 {combo > 1 && (
-                  <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-6 flex items-center gap-1 rounded-full bg-rose-600 text-white px-3 py-1 text-xs shadow">
-                    <Flame className="h-4 w-4" /> Combo x{combo}
+                  <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-7 flex items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-600 to-orange-600 text-white px-4 py-2 text-sm font-bold shadow-lg bounce-in border-2 border-orange-400">
+                    <Flame className="h-4 w-4 animate-pulse" /> Combo x{combo}
                   </div>
                 )}
               </div>
               
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.7),rgba(255,255,255,0))]">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.8),rgba(255,255,255,0))]">
                 {messages.map((message) => (
                   <div
                     key={message.id}
                     className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'} fade-in-up`}
                   >
                     <div
-                      className={`max-w-[80%] p-3 rounded-lg border border-black/5 shadow-sm text-sm ${
+                      className={`max-w-[85%] sm:max-w-[80%] p-4 rounded-2xl border shadow-md text-sm sm:text-base transition-smooth hover:shadow-lg ${
                         message.role === 'user'
-                          ? 'bg-blue-500 text-white'
+                          ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white border-blue-400 rounded-br-sm'
                           : message.role === 'system'
-                          ? 'bg-yellow-100 text-yellow-800 text-center w-full'
-                          : 'bg-gray-100 text-gray-800'
+                          ? 'bg-gradient-to-r from-yellow-50 to-amber-50 text-yellow-900 text-center w-full border-yellow-200'
+                          : 'bg-white text-gray-800 border-gray-200 rounded-bl-sm'
                       }`}
                     >
-                      <p className="whitespace-pre-wrap leading-snug">{message.content}{message.role === 'assistant' && isStreaming && message.id === messages[messages.length - 1]?.id ? <span className="blinking-cursor">▍</span> : null}</p>
-                      <p className="text-[11px] mt-1 opacity-70">
+                      <p className="whitespace-pre-wrap leading-relaxed">{message.content}{message.role === 'assistant' && isStreaming && message.id === messages[messages.length - 1]?.id ? <span className="blinking-cursor">▍</span> : null}</p>
+                      <p className="text-[10px] sm:text-[11px] mt-2 opacity-60 font-medium">
                         {message.timestamp.toLocaleTimeString()}
                       </p>
                     </div>
@@ -525,19 +546,21 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
                 
                 {/* Typing indicator when AI is streaming */}
                 {isStreaming && (
-                  <div className="flex justify-start">
-                    <div className="bg-gray-100 text-gray-600 px-3 py-2 rounded-lg border border-black/5 shadow-sm inline-flex items-center gap-1">
-                      <span className="inline-block w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:-0.2s]"></span>
-                      <span className="inline-block w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
-                      <span className="inline-block w-2 h-2 bg-gray-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                  <div className="flex justify-start fade-in">
+                    <div className="bg-white text-gray-600 px-4 py-3 rounded-2xl rounded-bl-sm border border-gray-200 shadow-md inline-flex items-center gap-2">
+                      <span className="inline-block w-2.5 h-2.5 bg-purple-400 rounded-full animate-bounce [animation-delay:-0.2s]"></span>
+                      <span className="inline-block w-2.5 h-2.5 bg-purple-500 rounded-full animate-bounce"></span>
+                      <span className="inline-block w-2.5 h-2.5 bg-purple-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                      <span className="text-xs font-medium ml-1">Typing...</span>
                     </div>
                   </div>
                 )}
 
                 {isLoading && !isStreaming && (
-                  <div className="flex justify-start">
-                    <div className="bg-gray-100 p-3 rounded-lg">
-                      <Loader2 className="h-4 w-4 animate-spin" />
+                  <div className="flex justify-start fade-in">
+                    <div className="bg-white px-4 py-3 rounded-2xl rounded-bl-sm border border-gray-200 shadow-md flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin text-purple-500" />
+                      <span className="text-xs font-medium text-gray-600">Processing...</span>
                     </div>
                   </div>
                 )}
@@ -545,7 +568,7 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
               </div>
               
               {!conversationEnded && (
-                <div className="p-4 border-t space-y-3">
+                <div className="p-4 sm:p-5 border-t bg-gradient-to-r from-gray-50 to-purple-50 space-y-3">
                   {/* Quick suggestions to guide healthy communication */}
                   <div className="flex flex-wrap gap-2 items-center">
                     {suggestions.map((s, i) => (
@@ -554,12 +577,12 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
                         variant="outline"
                         size="sm"
                         onClick={() => setUserInput(s)}
-                        className="text-xs text-left justify-start h-auto py-2 flex-1 min-w-0 sm:flex-none sm:min-w-[200px]"
+                        className="text-xs text-left justify-start h-auto py-2.5 px-3 flex-1 min-w-0 sm:flex-none sm:min-w-[200px] hover-lift transition-smooth border-purple-200 hover:border-purple-400 hover:bg-purple-50"
                         disabled={isLoading || isStreaming}
                         title={`Shortcut: ${i + 1}`}
                       >
-                        <span className="mr-1">{i === 0 ? '💡' : i === 1 ? '🛡️' : '⏸️'}</span>
-                        <span className="truncate">"{s}"</span>
+                        <span className="mr-1.5 text-base">{i === 0 ? '💡' : i === 1 ? '🛡️' : '⏸️'}</span>
+                        <span className="truncate font-medium">"{s}"</span>
                       </Button>
                     ))}
                     <Button
@@ -568,9 +591,9 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
                       onClick={randomSuggestion}
                       disabled={isLoading || isStreaming}
                       title="Pick a random suggestion"
-                      className="shrink-0"
+                      className="shrink-0 hover-lift transition-smooth bg-purple-100 hover:bg-purple-200 border border-purple-300"
                     >
-                      <Dice6 className="h-4 w-4 mr-1" /> Hint
+                      <Dice6 className="h-4 w-4 mr-1.5" /> Hint
                     </Button>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-2">
@@ -580,16 +603,16 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
                       onKeyPress={handleKeyPress}
                       placeholder="Type your message or choose a suggestion..."
                       disabled={isLoading || isStreaming}
-                      className="flex-1"
+                      className="flex-1 border-2 border-purple-200 focus:border-purple-400 focus:ring-2 focus:ring-purple-200 transition-smooth px-4 py-3 text-base rounded-xl"
                     />
                     <div className="flex gap-2">
-                      <Button 
+                      <Button
                         onClick={handleSendMessage}
                         disabled={!userInput.trim() || isLoading || isStreaming}
-                        className="flex-1 sm:flex-none"
+                        className="flex-1 sm:flex-none hover-lift transition-smooth bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-md px-5 py-3 rounded-xl"
                       >
                         <Send className="h-4 w-4 sm:mr-0" />
-                        <span className="ml-2 sm:hidden">Send</span>
+                        <span className="ml-2 sm:hidden font-semibold">Send</span>
                       </Button>
                       {isStreaming ? (
                         <Button
@@ -597,20 +620,20 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
                           onClick={() => { abortRef.current?.abort(); }}
                           disabled={!isStreaming}
                           title="Stop generation"
-                          className="flex-1 sm:flex-none"
+                          className="flex-1 sm:flex-none hover-lift transition-smooth shadow-md px-4 py-3 rounded-xl"
                         >
-                          <Square className="h-4 w-4 mr-1" /> 
-                          <span className="hidden sm:inline">Stop</span>
+                          <Square className="h-4 w-4 mr-1" />
+                          <span className="hidden sm:inline font-semibold">Stop</span>
                         </Button>
                       ) : null}
-                      <Button 
+                      <Button
                         variant="outline"
                         onClick={() => handleEndConversation()}
                         disabled={isLoading || isStreaming}
-                        className="flex-1 sm:flex-none text-xs sm:text-sm"
+                        className="flex-1 sm:flex-none text-xs sm:text-sm hover-lift transition-smooth border-2 border-purple-300 hover:bg-purple-50 px-4 py-3 rounded-xl"
                       >
-                        <span className="hidden sm:inline">End & Evaluate</span>
-                        <span className="sm:hidden">Evaluate</span>
+                        <span className="hidden sm:inline font-semibold">End & Evaluate</span>
+                        <span className="sm:hidden font-semibold">Evaluate</span>
                       </Button>
                     </div>
                   </div>
@@ -621,40 +644,60 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
 
           {/* Evaluation Panel (only after report is available) */}
           {evaluation && (
-            <div className="space-y-4">
+            <div className="space-y-4 scale-in">
               {/* Scenario Goal moved out of chat page to top HUD in Conversation.tsx */}
 
-              <Card className="p-4">
-                <div className="flex items-center gap-2 mb-3">
+              <Card className="p-6 shadow-xl border-2 hover-lift transition-smooth">
+                <div className="flex items-center gap-3 mb-5">
                   {evaluation.success ? (
-                    <CheckCircle className="h-5 w-5 text-green-500" />
+                    <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center bounce-in">
+                      <CheckCircle className="h-7 w-7 text-green-600" />
+                    </div>
                   ) : (
-                    <XCircle className="h-5 w-5 text-red-500" />
+                    <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center shake">
+                      <XCircle className="h-7 w-7 text-red-600" />
+                    </div>
                   )}
-                  <h3 className="font-semibold">
-                    {evaluation.success ? 'Success!' : 'Needs Improvement'}
+                  <h3 className="font-bold text-xl">
+                    {evaluation.success ? 'Great Job!' : 'Keep Practicing'}
                   </h3>
                 </div>
-                
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-sm font-medium">Score: {evaluation.score === null ? 'N/A' : `${evaluation.score}/100`}</p>
-                    <div className="w-full bg-gray-200 rounded-full h-2 mt-1">
-                      <div 
-                        className="bg-blue-500 h-2 rounded-full" 
-                        style={{ width: `${evaluation.score === null ? 0 : evaluation.score}%` }}
+
+                <div className="space-y-4">
+                  <div className="p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200">
+                    <p className="text-sm font-bold mb-2 text-gray-700">Final Score</p>
+                    <p className="text-3xl font-bold text-purple-600 mb-2">
+                      {evaluation.score === null ? 'N/A' : `${evaluation.score}/100`}
+                    </p>
+                    <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden shadow-inner">
+                      <div
+                        className="h-3 rounded-full transition-all duration-1000 ease-out"
+                        style={{
+                          width: `${evaluation.score === null ? 0 : evaluation.score}%`,
+                          background: evaluation.score && evaluation.score >= 70
+                            ? 'linear-gradient(90deg, #10b981, #3b82f6)'
+                            : evaluation.score && evaluation.score >= 50
+                            ? 'linear-gradient(90deg, #f59e0b, #f97316)'
+                            : 'linear-gradient(90deg, #ef4444, #dc2626)'
+                        }}
                       />
                     </div>
                   </div>
-                  
-                  <div>
-                    <p className="text-sm font-medium mb-1">Summary:</p>
-                    <p className="text-xs text-gray-600">{evaluation.summary}</p>
+
+                  <div className="p-4 bg-white rounded-xl border border-gray-200">
+                    <p className="text-sm font-bold mb-2 text-gray-700 flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-yellow-500" />
+                      Summary
+                    </p>
+                    <p className="text-sm text-gray-700 leading-relaxed">{evaluation.summary}</p>
                   </div>
-                  
-                  <div>
-                    <p className="text-sm font-medium mb-1">Feedback:</p>
-                    <p className="text-xs text-gray-600">{evaluation.feedback}</p>
+
+                  <div className="p-4 bg-white rounded-xl border border-gray-200">
+                    <p className="text-sm font-bold mb-2 text-gray-700 flex items-center gap-2">
+                      <Heart className="h-4 w-4 text-pink-500" />
+                      Feedback
+                    </p>
+                    <p className="text-sm text-gray-700 leading-relaxed">{evaluation.feedback}</p>
                   </div>
                 </div>
               </Card>
@@ -667,31 +710,31 @@ export const AIConversationScene: React.FC<AIConversationSceneProps> = ({
 };
 
 // Lightweight HUD bar component
-const HudBar: React.FC<{ 
-  label: string; 
-  value: number; 
-  icon?: React.ReactNode; 
-  gradient: string; 
+const HudBar: React.FC<{
+  label: string;
+  value: number;
+  icon?: React.ReactNode;
+  gradient: string;
   isAnalyzing?: boolean;
 }> = ({ label, value, icon, gradient, isAnalyzing = false }) => (
-  <div>
-    <div className="flex items-center justify-between text-[10px] text-gray-600 mb-1">
-      <span className="flex items-center gap-1">
+  <div className="transition-smooth">
+    <div className="flex items-center justify-between text-[11px] font-semibold text-gray-700 mb-1.5">
+      <span className="flex items-center gap-1.5">
         {icon}
         {label}
         {isAnalyzing && (
           <span className="inline-block w-2 h-2 ml-1 bg-blue-500 rounded-full animate-pulse" title="AI analyzing..."></span>
         )}
       </span>
-      <span>{Math.max(0, Math.min(100, Math.round(value)))}%</span>
+      <span className="text-xs font-bold">{Math.max(0, Math.min(100, Math.round(value)))}%</span>
     </div>
-    <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-      <div 
-        className={`h-2 rounded-full transition-all ${isAnalyzing ? 'animate-pulse' : ''}`} 
-        style={{ 
-          width: `${Math.max(0, Math.min(100, value))}%`, 
-          background: gradient 
-        }} 
+    <div className="w-full bg-gray-200/80 rounded-full h-2.5 overflow-hidden shadow-inner">
+      <div
+        className={`h-2.5 rounded-full transition-all duration-500 ease-out ${isAnalyzing ? 'animate-pulse' : ''}`}
+        style={{
+          width: `${Math.max(0, Math.min(100, value))}%`,
+          background: gradient
+        }}
       />
     </div>
   </div>
